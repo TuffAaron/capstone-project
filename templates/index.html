@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Capture System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>AI-Assisted Knowledge Capture</h1>
+        <p class="subtitle">Upload demonstrations, extract procedural knowledge, ask questions</p>
+    </header>
+
+    <main>
+        <!-- ============================================================
+             SECTION 1: Upload
+             Users drag-and-drop or select a media file to upload.
+             ============================================================ -->
+        <section id="upload-section" class="card">
+            <h2>1. Upload Recording</h2>
+            <div id="drop-zone" class="drop-zone">
+                <p>Drag & drop a media file here, or click to select</p>
+                <p class="hint">Supported: MP4, MP3, WAV, M4A, WebM</p>
+                <input type="file" id="file-input" accept=".mp4,.mp3,.wav,.m4a,.webm" hidden>
+            </div>
+            <div id="upload-progress" class="progress-area" hidden>
+                <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+                <p id="upload-status">Uploading...</p>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 2: Recordings List
+             Shows all uploaded recordings and their processing status.
+             ============================================================ -->
+        <section id="recordings-section" class="card">
+            <h2>2. Recordings</h2>
+            <div id="recordings-list">
+                <p class="empty-state">No recordings yet. Upload a file to get started.</p>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 3: Query Interface
+             Users type natural language questions to search the knowledge base.
+             ============================================================ -->
+        <section id="query-section" class="card">
+            <h2>3. Ask a Question</h2>
+            <div class="query-input">
+                <input type="text" id="question-input"
+                       placeholder='e.g., "What tools do I need?" or "What are the safety warnings?"'>
+                <button id="ask-btn" onclick="askQuestion()">Ask</button>
+            </div>
+            <div id="answer-area" hidden>
+                <h3>Answer</h3>
+                <div id="answer-text"></div>
+                <div id="answer-sources"></div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 4: Document Forms (Optional)
+             Users can upload a PDF form and auto-fill it from recordings.
+             ============================================================ -->
+        <section id="forms-section" class="card">
+            <h2>4. Document Forms <span class="optional-badge">Optional</span></h2>
+            <p class="section-description">Upload a PDF form or checklist. The AI will identify its fields and can auto-fill them using knowledge from your recordings.</p>
+
+            <div id="form-drop-zone" class="drop-zone drop-zone-small">
+                <p>Drop a PDF form here, or click to select</p>
+                <p class="hint">Supported: PDF</p>
+                <input type="file" id="form-file-input" accept=".pdf" hidden>
+            </div>
+
+            <div id="form-upload-status" class="upload-status-text" hidden></div>
+
+            <div id="forms-list" style="margin-top: 16px;">
+                <p class="empty-state">No forms uploaded.</p>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 5: Form Fill Results (shown when user fills a form)
+             Displays the AI-generated answers as a numbered list.
+             ============================================================ -->
+        <section id="fill-section" class="card" hidden>
+            <h2 id="fill-title">Form Fill Results</h2>
+            <button class="back-btn" onclick="hideFillResults()">Back to forms</button>
+            <div id="fill-content"></div>
+        </section>
+
+        <!-- ============================================================
+             Recording Detail (shown when user clicks a recording)
+             Displays transcript, procedural steps, and extracted metadata.
+             ============================================================ -->
+        <section id="detail-section" class="card" hidden>
+            <h2 id="detail-title">Recording Details</h2>
+            <button class="back-btn" onclick="hideDetail()">Back to list</button>
+            <div id="detail-content"></div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
